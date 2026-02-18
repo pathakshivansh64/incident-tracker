@@ -1,0 +1,120 @@
+
+.ci-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.ci-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.ci-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.4s var(--ease) both;
+}
+.ci-header h1 { font-size: 30px; }
+
+
+.ci-form {
+  background: var(--bg-1);
+  border: 1px solid var(--bd-0);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+  animation: fadeUp 0.4s 0.08s var(--ease) both;
+}
+
+.ci-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ac-cyan), var(--ac-purple));
+}
+
+
+.ci-section {
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--bd-1);
+}
+.ci-section:last-of-type { border-bottom: none; }
+
+.ci-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tx-0);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--bd-0);
+}
+
+.ci-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ci-field:last-child { margin-bottom: 0; }
+
+.ci-field label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx-1);
+}
+
+.required { color: var(--ac-red, #ff3864); margin-left: 2px; }
+.optional  { color: var(--tx-2); font-weight: 400; text-transform: none; font-size: 12px; }
+
+.ci-hint {
+  font-size: 12px;
+  color: var(--tx-2);
+  font-style: italic;
+}
+
+.ci-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ci-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 32px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--bd-0);
+}
+
+
+.ci-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+
+@media (max-width: 640px) {
+  .ci-section  { padding: 20px; }
+  .ci-actions  { padding: 16px 20px; flex-direction: column-reverse; }
+  .ci-actions button { width: 100%; justify-content: center; }
+  .ci-row      { grid-template-columns: 1fr; }
+  .ci-header h1 { font-size: 24px; }
+}
